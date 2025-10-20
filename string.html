@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      //String Manipulation Functions:
+
+      let ch;
+      function reversed_chaine(ch) {
+        let ch2 = "";
+        for (let i = ch.length - 1; i >= 0; i--) {
+          ch2 += ch[i];
+        }
+        return ch2;
+      }
+      function count_chaine(chaine) {
+        return chaine.length;
+      }
+      function capitalize_chaine(chaine) {
+        let mots = chaine.split(" "); // Sépare la chaîne en mots
+        for (let i = 0; i < mots.length; i++) {
+          if (mots[i].length > 0) {
+            mots[i] = mots[i][0].toUpperCase() + mots[i].slice(1).toLowerCase();
+          }
+        }
+        return mots.join(" "); // Rejoint les mots en une seule chaîne
+      }
+
+      //Lecture de la chaine entrer par l'utilisateur
+      do {
+        ch = prompt("Entrez une chaîne de caractères (pas un nombre) :");
+
+        // Si l'utilisateur clique sur Annuler → on arrête tout
+        if (ch === null) {
+          console.log("Saisie annulée par l'utilisateur.");
+          break;
+        }
+
+        // Supprimer les espaces avant/après
+        ch = ch.trim();
+
+        // Vérifier si la chaîne est vide ou ne contient que des chiffres
+      } while (ch === "" || !isNaN(ch));
+
+      if (ch && isNaN(ch)) {
+        console.log("Vous avez entré :", ch);
+      }
+
+      //String Manipulation Functions:
+
+      //Renverser une chaine de caractére
+      console.log("La chaine renversé", reversed_chaine(ch));
+      //Compter les cractéres d'une chaine de caractere
+      console.log("Nombre de caractére de la chaine : ", count_chaine(ch));
+      //Capitalise first caracter
+      console.log(capitalize_chaine(ch));
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      //Une fonction conçu pour le saisi d'un nombre par l'utilisateur
+      function numberr (){
+        let numero
+        do {
+         numero = prompt ("Entrer un nombre ")
+        } while (isNaN(numero) || numero.trim() === "");
+        return Number (numero)
+      }
+      // Fonction retourne le factoriel d'un nombre 
+     function factorial(n) {
+      
+  if (n === 0) {
+    result = 1;
+  }
+  let result =1
+  for (let i = 1; i <= n ; i++) {
+    result *= i
+  }
+  console.log("Le factoriel de", n, "est :", result);
+  return result
+  }
+  //Fonction les entiers premiers 
+  function premier (n){
+     if (n <= 1) {
+    return console.log(n,"n'est pas premier");
+  }
+  // Itérer de 2 jusqu'à la racine carrée du nombre
+  for (let i = 2; i <= Math.sqrt(n); i++) {
+    if (n % i === 0) {
+      return console.log(n," n'est pas premier");;
+    }
+  }
+  return console.log(n," est premier");;
+}
+  //La suite de Fibonacci
+  function fibonacci(n) {
+  if (n <= 0) 
+  {
+    return [];
+  }    
+  if (n === 1){
+     return [0];
+     }  
+  let t = [0, 1];
+  for (let i = 2; i < n; i++) {
+    t[i] = t[i - 1] + t[i - 2];
+  }
+  return t;
+}
+  let num = numberr ()
+  console.log("Le nombre saisi : ",num)
+  factorial (num)
+  premier(num)
+  console.log(fibonacci(num))
+    </script>
+  </head>
+  <body></body>
+</html>

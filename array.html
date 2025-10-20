@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      //Array Functions:
+
+      function tableau() {
+        let long_t;
+        let t = [];
+        let i = 0;
+        do {
+          long_t = Number(prompt("Entrer la longueur du tableau"));
+        } while (isNaN(long_t) || long_t <= 0);
+
+        for (let i = 0; i < long_t; i++) {
+          let val;
+          do {
+            val = Number(prompt(`Entrer le numéro ${i + 1}:`));
+          } while (isNaN(val));
+          t[i] = val;
+        }
+        return t;
+      }
+
+      function min_max(tab) {
+        let min = tab[0];
+        let max = tab[0];
+        for (let i = 1; i < tab.length; i++) {
+          if (tab[i] < min) {
+            min = tab[i];
+          }
+          if (tab[i] > max) {
+            max = tab[i];
+          }
+        }
+        console.log("minimum = ", min, "maximum = ", max);
+      }
+      function sum_array(tab) {
+        let sum = 0;
+        for (let i = 0; i < tab.length; i++) {
+          sum += tab[i];
+        }
+        console.log("La somme est : ", sum);
+      }
+      function pair_number(tab) {
+        let tab2 = [];
+        let j = 0;
+        for (let i = 0; i < tab.length; i++) {
+          if (tab[i] % 2 === 0) {
+            tab2 = tab.splice(i, 1);
+          }
+        }
+        console.log("Tableau sans les nombres pairs : ", tab2);
+      }
+      function impair_number(tab) {
+        let tab2 = [];
+        let j = 0;
+        for (let i = 0; i < tab.length; i++) {
+          if (tab[i] % 2 !== 0) {
+            tab.splice(i, 1);
+          }
+        }
+        console.log("Tableau sans les nombres impairs : ", tab);
+      }
+      function renverse_array(tab) {
+        let tab2 = tab.toReversed();
+        console.log("Tableau originale : ", tab);
+        console.log("Tableau renversé : ", tab2);
+      }
+      function filterr() {
+        let choix;
+        do {
+          choix = prompt(
+            "Choisir une condition de celle affiché : \n 1-Supprimer les nombres pairs \n 2-Supprimer les nombres impairs \n 3-Renverser le tableau"
+          );
+        } while (choix > 3 || choix < 1);
+        //console.log(choix);
+        switch (choix) {
+          case 1:
+            pair_number();
+            break;
+          case 2:
+            impair_number();
+            break;
+          case 3:
+            renverse_array();
+            break;
+          default:
+            break;
+        }
+      }
+      //Array Functions:
+      let array = tableau();
+      min_max(array);
+      sum_array(array);
+
+      filterr();
+      pair_number(array);
+      impair_number(array);
+      renverse_array(array);
+    </script>
+  </head>
+  <body></body>
+</html>
